@@ -19,8 +19,6 @@ Rather than scanning large fact tables repeatedly at query or report time or pus
 
 ## Database Size & Storage Design
 
-> *Tip: Replace the bracketed figures below with your actual `sp_spaceused` / `sys.dm_db_partition_stats` metrics once your scripts are finalized.*
-
 * **Avoided Multi-Scan Fact Overhead:** Replaces repeated passes over granular transaction/fact tables and avoids reliance on `[Customer Monthly Stats]` for daily running MTD curves.
 * **Columnar Compression (CCI):** Staging `#DailyCustomerSalesHistory` with a Clustered Columnstore Index compresses repetitive customer/date/metric columns and speeds up analytical scans.
 * **Minimized Log & Footprint Growth:** Uses `WITH (TABLOCK)` when loading `[dbo].[Daily_MTD_Running_Customer_Analysis_2023_2025]` and keeps only the required daily MTD analytical grain for `2023-01-01` through `2025-12-31`.
