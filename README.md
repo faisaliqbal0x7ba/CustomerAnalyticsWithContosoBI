@@ -25,7 +25,7 @@ Rather than scanning large fact tables repeatedly at query or report time or pus
 * **Columnar Compression (CCI):** Staging `#DailyCustomerSalesHistory` with a Clustered Columnstore Index compresses repetitive customer/date/metric columns and speeds up analytical scans.
 * **Minimized Log & Footprint Growth:** Uses `WITH (TABLOCK)` when loading `[dbo].[Daily_MTD_Running_Customer_Analysis_2023_2025]` and keeps only the required daily MTD analytical grain for `2023-01-01` through `2025-12-31`.
 * **Storage Footprint Summary:**
-  * **Raw / Source Fact Table Size:** `[e.g., XX GB / XXXM rows]`
+  * **Raw / Source Fact Table Size:** `[11.95 GB., 237M rows ]`
   * **Staged `#DailyCustomerSalesHistory` (CCI):** `[e.g., X.X GB]`
   * **`[dbo].[Daily_MTD_Running_Customer_Analysis_2023_2025]`:** `[e.g., XXX MB / X.XM rows]`
   * **Estimated Size / I/O Reduction:** `[e.g., ~XX% smaller than raw scan footprint]`
