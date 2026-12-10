@@ -41,7 +41,6 @@ The T-SQL script processes the `Jan 2023 – Dec 2025` window in a single pass t
 ### Key SQL Queries
 
 ```sql
--- [Paste or upload your SQL script sections here:
 --  1. #DailyCustomerSalesHistory creation + Clustered Columnstore Index
 --  2. Window aggregations (MIN / LAG / running MTD calculations)
 --  3. Final INSERT INTO [dbo].[Daily_MTD_Running_Customer_Analysis_2023_2025] WITH (TABL
